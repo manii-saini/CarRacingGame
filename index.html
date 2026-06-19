@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>JobFinder</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <a class="brand" href="#" aria-label="JobFinder home">
+          <span class="brand-mark">JF</span>
+          <span class="brand-text">
+            <strong>JobFinder</strong>
+            <small>Career matches</small>
+          </span>
+        </a>
+
+        <div class="top-actions">
+          <button class="quiet-button" type="button" id="savedShortcut">
+            Saved <span id="savedCount">0</span>
+          </button>
+          <button class="primary-button" type="button" id="postJobButton">Post a job</button>
+        </div>
+      </header>
+
+      <main>
+        <section class="search-band" aria-labelledby="searchTitle">
+          <div class="search-heading">
+            <p class="eyebrow">JobFinder</p>
+            <h1 id="searchTitle">Find roles that fit your next move.</h1>
+          </div>
+
+          <form class="search-form" id="searchForm">
+            <label class="field">
+              <span>Keyword</span>
+              <input
+                type="search"
+                id="keywordInput"
+                placeholder="React, analyst, designer"
+                autocomplete="off"
+              />
+            </label>
+
+            <label class="field">
+              <span>Location</span>
+              <input
+                type="search"
+                id="locationInput"
+                placeholder="Remote, Delhi, Bengaluru"
+                autocomplete="off"
+              />
+            </label>
+
+            <label class="field">
+              <span>Category</span>
+              <select id="categorySelect">
+                <option value="all">All categories</option>
+                <option value="Engineering">Engineering</option>
+                <option value="Design">Design</option>
+                <option value="Marketing">Marketing</option>
+                <option value="Sales">Sales</option>
+                <option value="Operations">Operations</option>
+                <option value="Finance">Finance</option>
+              </select>
+            </label>
+
+            <button class="primary-button search-button" type="submit">Search jobs</button>
+          </form>
+
+          <div class="search-visual" aria-hidden="true">
+            <img src="assets/job-search-workspace.png" alt="" />
+          </div>
+        </section>
+
+        <section class="metrics-row" aria-label="Job board summary">
+          <div>
+            <strong id="totalJobsMetric">0</strong>
+            <span>open roles</span>
+          </div>
+          <div>
+            <strong id="remoteJobsMetric">0</strong>
+            <span>remote roles</span>
+          </div>
+          <div>
+            <strong id="avgSalaryMetric">$0k</strong>
+            <span>average salary</span>
+          </div>
+        </section>
+
+        <div class="workspace-grid">
+          <aside class="filter-panel" aria-labelledby="filterTitle">
+            <div class="panel-header">
+              <h2 id="filterTitle">Filters</h2>
+              <button class="text-button" type="button" id="clearFilters">Clear</button>
+            </div>
+
+            <fieldset>
+              <legend>Job type</legend>
+              <label class="check-row">
+                <input type="checkbox" name="type" value="Full-time" />
+                <span>Full-time</span>
+              </label>
+              <label class="check-row">
+                <input type="checkbox" name="type" value="Part-time" />
+                <span>Part-time</span>
+              </label>
+              <label class="check-row">
+                <input type="checkbox" name="type" value="Contract" />
+                <span>Contract</span>
+              </label>
+            </fieldset>
+
+            <fieldset>
+              <legend>Workplace</legend>
+              <label class="check-row">
+                <input type="checkbox" name="workplace" value="Remote" />
+                <span>Remote</span>
+              </label>
+              <label class="check-row">
+                <input type="checkbox" name="workplace" value="Hybrid" />
+                <span>Hybrid</span>
+              </label>
+              <label class="check-row">
+                <input type="checkbox" name="workplace" value="On-site" />
+                <span>On-site</span>
+              </label>
+            </fieldset>
+
+            <fieldset>
+              <legend>Experience</legend>
+              <label class="check-row">
+                <input type="checkbox" name="level" value="Entry" />
+                <span>Entry</span>
+              </label>
+              <label class="check-row">
+                <input type="checkbox" name="level" value="Mid" />
+                <span>Mid</span>
+              </label>
+              <label class="check-row">
+                <input type="checkbox" name="level" value="Senior" />
+                <span>Senior</span>
+              </label>
+            </fieldset>
+
+            <label class="range-field">
+              <span>Minimum salary</span>
+              <output id="salaryOutput" for="salaryRange">$70k+</output>
+              <input type="range" id="salaryRange" min="50" max="180" step="5" value="70" />
+            </label>
+          </aside>
+
+          <section class="results-panel" aria-labelledby="resultsTitle">
+            <div class="results-toolbar">
+              <div>
+                <h2 id="resultsTitle">Recommended jobs</h2>
+                <p id="resultCount">0 jobs found</p>
+              </div>
+
+              <label class="sort-field">
+                <span>Sort</span>
+                <select id="sortSelect">
+                  <option value="match">Best match</option>
+                  <option value="salary">Salary</option>
+                  <option value="newest">Newest</option>
+                </select>
+              </label>
+            </div>
+
+            <div class="active-filters" id="activeFilters" aria-live="polite"></div>
+            <div class="job-list" id="jobList"></div>
+          </section>
+
+          <aside class="detail-panel" id="jobDetails" aria-live="polite"></aside>
+        </div>
+      </main>
+    </div>
+
+    <dialog class="modal" id="applyDialog">
+      <form method="dialog" id="applyForm">
+        <div class="modal-header">
+          <div>
+            <p class="eyebrow">Quick apply</p>
+            <h2 id="applyTitle">Apply</h2>
+          </div>
+          <button class="icon-button" value="cancel" aria-label="Close application form">x</button>
+        </div>
+
+        <label class="field">
+          <span>Full name</span>
+          <input id="applicantName" required />
+        </label>
+
+        <label class="field">
+          <span>Email</span>
+          <input id="applicantEmail" type="email" required />
+        </label>
+
+        <label class="field">
+          <span>Portfolio or LinkedIn</span>
+          <input id="applicantPortfolio" type="url" placeholder="https://" />
+        </label>
+
+        <label class="field">
+          <span>Short note</span>
+          <textarea id="applicantNote" rows="4"></textarea>
+        </label>
+
+        <div class="modal-actions">
+          <button class="quiet-button" value="cancel">Cancel</button>
+          <button class="primary-button" value="submit">Send application</button>
+        </div>
+      </form>
+    </dialog>
+
+    <dialog class="modal small-modal" id="postDialog">
+      <form method="dialog">
+        <div class="modal-header">
+          <div>
+            <p class="eyebrow">Employer</p>
+            <h2>Post a job</h2>
+          </div>
+          <button class="icon-button" value="cancel" aria-label="Close post job form">x</button>
+        </div>
+        <p class="modal-copy">This demo keeps listings in the browser. Connect a backend to publish real jobs.</p>
+        <div class="modal-actions">
+          <button class="primary-button" value="ok">Got it</button>
+        </div>
+      </form>
+    </dialog>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
